@@ -304,7 +304,18 @@ Scanner input: an authenticated user's vehicle ID and a JPEG/PNG/WebP image. Suc
 
 ## 12. Application screenshots and current evidence
 
-Actual screenshots are not included in the supplied source archive. Capture the landing page, login/signup, dashboard, garage, scanner report, assistant response and mobile view, without showing secrets or personal information. Save them in `screenshots/` and link them here before the final submission.
+### 12.1 Landing Page — MOTIVE AI
+
+The application home page introduces the AI-powered personal car assistant and its vehicle damage analysis, personal assistance and warning-light features.
+
+![MOTIVE AI application landing page](screenshots/MOTIVE-AIhomepage.png)
+
+[View original screenshot](screenshots/MOTIVE-AIhomepage.png)
+
+### 12.2 Additional application evidence
+
+Login, registration, dashboard, garage, scanner results, assistant responses and mobile layout screenshots are pending. Only the uploaded landing page is shown above.
+
 
 User-provided local server logs dated 2 Dec 2026 show HTTP 200 for `/garage`, `/scan`, `/dashboard`, `/assistant`, `POST /api/scan` and the scan result page. The scan POST implementation calls the configured AI provider, validates the report and inserts a database row before returning success. These logs are user-provided evidence, not a newly executed independent test. Other flows require live verification. No public deployment URL was supplied.
 
