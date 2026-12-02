@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+/*
+ * Motive AI — strict monochrome theme.
+ * Only black, white and greys are used anywhere in the UI.
+ */
+:root {
+  --background: #000000;
+  --foreground: #ffffff;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  background: #000000;
+  color: #ffffff;
+}
+
+body {
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: #ffffff;
+  color: #000000;
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+input,
+select,
+textarea {
+  color-scheme: dark;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: 0.6;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #3f3f3f transparent;
+}
+
+/* Leaflet: render OpenStreetMap tiles in grayscale (dark) */
+.mono-map .leaflet-tile-pane {
+  filter: grayscale(1) invert(1) brightness(0.85) contrast(1.1);
+}
+.mono-map.leaflet-container {
+  background: #0a0a0a;
+  font-family: inherit;
+}
+.mono-map .leaflet-control-attribution {
+  background: rgba(0, 0, 0, 0.75) !important;
+  color: #a3a3a3 !important;
+}
+.mono-map .leaflet-control-attribution a {
+  color: #ffffff !important;
+}
+.mono-map .leaflet-bar a {
+  background: #000 !important;
+  color: #fff !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+.mono-map .leaflet-popup-content-wrapper,
+.mono-map .leaflet-popup-tip {
+  background: #000;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: none;
+}
+.mono-map .leaflet-popup-content a {
+  color: #fff;
+}
+.marker-pin {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 3px solid #000000;
+  box-shadow: 0 0 0 1px #ffffff;
+}
+.marker-pin.active {
+  width: 22px;
+  height: 22px;
+  background: #000;
+  border-color: #fff;
+}
+.marker-you {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #000;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.2);
+}
+
+@keyframes shimmer {
+  0% { opacity: 0.35; }
+  50% { opacity: 0.7; }
+  100% { opacity: 0.35; }
+}
+.skeleton {
+  animation: shimmer 1.6s ease-in-out infinite;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
